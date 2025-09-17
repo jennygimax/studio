@@ -4,7 +4,7 @@ export const DUMMY_RECIPES: Recipe[] = [
   {
     id: '1',
     name: 'Classic Chicken Salad',
-    imageUrl: 'https://picsum.photos/seed/1/600/400',
+    imageUrl: 'https://picsum.photos/seed/chicken-salad/600/400',
     videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
     imageHint: 'chicken salad',
     prepTime: '15 mins',
@@ -22,7 +22,7 @@ export const DUMMY_RECIPES: Recipe[] = [
   {
     id: '2',
     name: 'Spaghetti Bolognese',
-    imageUrl: 'https://picsum.photos/seed/2/600/400',
+    imageUrl: 'https://picsum.photos/seed/spaghetti-bolognese/600/400',
     videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
     imageHint: 'spaghetti bolognese',
     prepTime: '10 mins',
@@ -39,7 +39,7 @@ export const DUMMY_RECIPES: Recipe[] = [
   {
     id: '3',
     name: 'Blueberry Pancakes',
-    imageUrl: 'https://picsum.photos/seed/3/600/400',
+    imageUrl: 'https://picsum.photos/seed/blueberry-pancakes/600/400',
     imageHint: 'pancakes berries',
     prepTime: '10 mins',
     cookTime: '15 mins',
@@ -53,7 +53,7 @@ export const DUMMY_RECIPES: Recipe[] = [
     {
     id: '4',
     name: 'Hearty Vegetable Soup',
-    imageUrl: 'https://picsum.photos/seed/4/600/400',
+    imageUrl: 'https://picsum.photos/seed/vegetable-soup/600/400',
     imageHint: 'vegetable soup',
     prepTime: '20 mins',
     cookTime: '45 mins',
@@ -67,7 +67,7 @@ export const DUMMY_RECIPES: Recipe[] = [
   {
     id: '5',
     name: 'Grilled Salmon & Asparagus',
-    imageUrl: 'https://picsum.photos/seed/5/600/400',
+    imageUrl: 'https://picsum.photos/seed/grilled-salmon/600/400',
     imageHint: 'grilled salmon',
     prepTime: '10 mins',
     cookTime: '15 mins',
@@ -81,7 +81,7 @@ export const DUMMY_RECIPES: Recipe[] = [
   {
     id: '6',
     name: 'Avocado Toast with Egg',
-    imageUrl: 'https://picsum.photos/seed/6/600/400',
+    imageUrl: 'https://picsum.photos/seed/avocado-toast/600/400',
     imageHint: 'scrambled eggs',
     prepTime: '5 mins',
     cookTime: '5 mins',

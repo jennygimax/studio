@@ -9,7 +9,7 @@ import { AppHeader } from '@/components/app-header';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
-import { Clock, Star, Users } from 'lucide-react';
+import { ArrowLeft, Clock, Star, Users } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
@@ -66,7 +66,14 @@ export default function RecipeDetailPage() {
 
   return (
     <div className="flex flex-1 flex-col">
-      <AppHeader title={recipe.name} />
+      <AppHeader title={recipe.name}>
+        <Button asChild variant="outline">
+          <Link href="/recipes">
+            <ArrowLeft className="mr-2 size-4" />
+            Back to Recipes
+          </Link>
+        </Button>
+      </AppHeader>
       <main className="flex-1 p-4 md:p-6 lg:p-8">
         <div className="max-w-6xl mx-auto grid gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-8">

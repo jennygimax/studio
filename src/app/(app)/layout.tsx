@@ -21,6 +21,7 @@ import {
   ShoppingCart,
   CalendarClock,
   Sparkles,
+  Search,
   PanelLeft,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -32,6 +33,7 @@ const menuItems = [
   { href: '/recipes', label: 'My Recipes', icon: BookOpen },
   { href: '/grocery-list', label: 'Grocery List', icon: ShoppingCart },
   { href: '/prep-schedule', label: 'Prep Schedule', icon: CalendarClock },
+  { href: '/global-search', label: 'Global Search', icon: Search },
   { href: '/ai-helper', label: 'AI Helper', icon: Sparkles },
 ];
 

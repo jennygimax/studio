@@ -9,6 +9,7 @@ export type Recipe = {
   id: string;
   name: string;
   imageUrl: string;
+  videoUrl?: string;
   imageHint: string;
   prepTime: string;
   cookTime: string;

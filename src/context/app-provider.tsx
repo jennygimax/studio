@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, ReactNode, useCallback } from 'react';
+import React, { createContext, useContext, useState, ReactNode, useCallback, useEffect } from 'react';
 import { Recipe, WeeklyPlan, Day, MealType, Player } from '@/lib/types';
 import { DUMMY_RECIPES, INITIAL_WEEKLY_PLAN, INITIAL_PLAYERS } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
@@ -14,6 +14,10 @@ interface AppContextType {
   players: Player[];
   addPlayer: (player: Omit<Player, 'id' | 'score' | 'avatar'>) => void;
   updatePlayerScore: (playerId: string, score: number) => void;
+  time: number;
+  isActive: boolean;
+  toggleTimer: () => void;
+  resetTimer: () => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -22,7 +26,34 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
   const [recipes, setRecipes] = useState<Recipe[]>(DUMMY_RECIPES);
   const [weeklyPlan, setWeeklyPlan] = useState<WeeklyPlan>(INITIAL_WEEKLY_PLAN);
   const [players, setPlayers] = useState<Player[]>(INITIAL_PLAYERS);
+  const [time, setTime] = useState(300); // 5 minutes in seconds
+  const [isActive, setIsActive] = useState(false);
   const { toast } = useToast();
+
+  useEffect(() => {
+    let interval: NodeJS.Timeout | null = null;
+    if (isActive && time > 0) {
+      interval = setInterval(() => {
+        setTime((time) => time - 1);
+      }, 1000);
+    } else if (time === 0) {
+      setIsActive(false);
+    }
+    return () => {
+      if (interval) {
+        clearInterval(interval);
+      }
+    };
+  }, [isActive, time]);
+
+  const toggleTimer = useCallback(() => {
+    setIsActive(!isActive);
+  }, [isActive]);
+
+  const resetTimer = useCallback(() => {
+    setIsActive(false);
+    setTime(300);
+  }, []);
 
   const addRecipe = useCallback((recipeData: Omit<Recipe, 'id'>) => {
     const newRecipe: Recipe = {
@@ -68,7 +99,11 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
 
 
   return (
-    <AppContext.Provider value={{ recipes, addRecipe, weeklyPlan, setMeal, getRecipeById, players, addPlayer, updatePlayerScore }}>
+    <AppContext.Provider value={{ 
+        recipes, addRecipe, weeklyPlan, setMeal, getRecipeById, 
+        players, addPlayer, updatePlayerScore,
+        time, isActive, toggleTimer, resetTimer
+    }}>
       {children}
     </AppContext.Provider>
   );

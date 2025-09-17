@@ -1,50 +1,22 @@
 'use client';
 
-import { useState, useEffect } from 'react';
 import { AppHeader } from '@/components/app-header';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
-import { Timer, User, Trophy, Heart } from 'lucide-react';
+import { Timer, Trophy, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useApp } from '@/context/app-provider';
 
-export default function ScoreKeeperPage() {
-  const { players } = useApp();
-  const [time, setTime] = useState(300); // 5 minutes in seconds
-  const [isActive, setIsActive] = useState(false);
-
-  useEffect(() => {
-    let interval: NodeJS.Timeout | null = null;
-    if (isActive && time > 0) {
-      interval = setInterval(() => {
-        setTime((time) => time - 1);
-      }, 1000);
-    } else if (time === 0) {
-      setIsActive(false);
-    }
-    return () => {
-      if (interval) {
-        clearInterval(interval);
-      }
-    };
-  }, [isActive, time]);
-
-  const formatTime = (seconds: number) => {
+const formatTime = (seconds: number) => {
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = seconds % 60;
     return `${minutes}:${remainingSeconds < 10 ? '0' : ''}${remainingSeconds}`;
-  };
+};
 
-  const toggleTimer = () => {
-    setIsActive(!isActive);
-  };
-
-  const resetTimer = () => {
-    setIsActive(false);
-    setTime(300);
-  };
+export default function ScoreKeeperPage() {
+  const { players, time, isActive, toggleTimer, resetTimer } = useApp();
   
   const sortedPlayers = [...players].sort((a, b) => b.score - a.score);
 

@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { foodPairings } from '@/lib/pairings-data';
 import { cn } from '@/lib/utils';
-import { Star, RefreshCw, Trophy, QrCode } from 'lucide-react';
+import { Star, RefreshCw, Trophy, QrCode, Timer } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { PlayerSetup } from '@/components/player-setup';
 import { useApp } from '@/context/app-provider';
@@ -51,13 +51,19 @@ const checkWin = (selected: Set<number>) => {
     return false;
   };
 
+  const formatTime = (seconds: number) => {
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
+    return `${minutes}:${remainingSeconds < 10 ? '0' : ''}${remainingSeconds}`;
+  };
+
 export default function BingoPage() {
   const [board, setBoard] = useState<(string | null)[]>([]);
   const [selected, setSelected] = useState<Set<number>>(new Set());
   const [wins, setWins] = useState(0);
   const [hasWon, setHasWon] = useState(false);
   const [gameUrl, setGameUrl] = useState('');
-  const { players } = useApp();
+  const { players, time, isActive, toggleTimer, resetTimer } = useApp();
   const [hasJoined, setHasJoined] = useState(false);
 
   useEffect(() => {
@@ -138,7 +144,7 @@ export default function BingoPage() {
                 <PlayerSetup />
             ) : (
              <>
-                <div className="flex w-full max-w-lg items-center justify-between gap-4">
+                <div className="flex w-full max-w-lg items-stretch justify-between gap-4">
                     <Card className="flex-1">
                         <CardHeader className="flex flex-row items-center justify-between p-3">
                             <CardTitle className="text-lg">Scoreboard</CardTitle>
@@ -148,11 +154,20 @@ export default function BingoPage() {
                             <p className="text-3xl font-bold text-center">{wins} Wins</p>
                         </CardContent>
                     </Card>
+                     <Card className="flex-1">
+                        <CardHeader className="flex flex-row items-center justify-between p-3">
+                            <CardTitle className="text-lg">Game Timer</CardTitle>
+                            <Timer className="size-6 text-primary" />
+                        </CardHeader>
+                        <CardContent className="p-3 pt-0 flex items-center justify-center gap-4">
+                            <span className="text-3xl font-bold font-mono">{formatTime(time)}</span>
+                        </CardContent>
+                    </Card>
                     <Dialog>
                         <DialogTrigger asChild>
-                            <Button variant="outline">
+                            <Button variant="outline" className="self-center">
                                 <QrCode className="mr-2" />
-                                Share Game
+                                Share
                             </Button>
                         </DialogTrigger>
                         <DialogContent className="sm:max-w-xs">

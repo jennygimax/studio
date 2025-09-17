@@ -9,7 +9,7 @@ import {
   BookOpen,
   ShoppingCart,
   Sparkles,
-  Search,
+  UtensilsCrossed,
   Menu,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -34,6 +34,7 @@ const menuItems = [
   { href: '/dashboard', label: 'Schedule', icon: LayoutGrid },
   { href: '/recipes', label: 'Recipes', icon: BookOpen },
   { href: '/grocery-list', label: 'Ingredients', icon: ShoppingCart },
+  { href: '/pairings', label: 'Pairings', icon: UtensilsCrossed },
   { href: '/ai-helper', label: 'Jenny', icon: Sparkles },
 ];
 

@@ -1,4 +1,4 @@
-import { Recipe, WeeklyPlan, DAYS_OF_WEEK, MEAL_TYPES } from './types';
+import { Recipe, WeeklyPlan, DAYS_OF_WEEK, MEAL_TYPES, Player } from './types';
 
 export const DUMMY_RECIPES: Recipe[] = [
   {
@@ -101,6 +101,13 @@ export const INITIAL_WEEKLY_PLAN: WeeklyPlan = DAYS_OF_WEEK.reduce((acc, day) =>
   }, {} as Record<MealType, Recipe | null>);
   return acc;
 }, {} as WeeklyPlan);
+
+export const INITIAL_PLAYERS: Player[] = [
+    { id: '1', name: 'Alice', score: 2, avatar: 'https://picsum.photos/seed/p1/40/40', favoriteFood: 'Pizza' },
+    { id: '2', name: 'Bob', score: 1, avatar: 'https://picsum.photos/seed/p2/40/40', favoriteFood: 'Burgers' },
+    { id: '3', name: 'Charlie', score: 3, avatar: 'https://picsum.photos/seed/p3/40/40', favoriteFood: 'Tacos' },
+    { id: '4', name: 'Diana', score: 1, avatar: 'https://picsum.photos/seed/p4/40/40', favoriteFood: 'Sushi' },
+];
 
 // Populate with some initial meals for demo
 INITIAL_WEEKLY_PLAN.Monday.Breakfast = DUMMY_RECIPES.find(r => r.id === '6') || null;

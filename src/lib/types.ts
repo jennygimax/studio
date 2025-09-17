@@ -5,6 +5,14 @@ export type Comment = {
   avatarUrl: string;
 };
 
+export type Player = {
+  id: string;
+  name: string;
+  favoriteFood: string;
+  score: number;
+  avatar: string;
+};
+
 export type Recipe = {
   id: string;
   name: string;

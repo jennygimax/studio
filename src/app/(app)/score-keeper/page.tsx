@@ -6,19 +6,12 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
-import { Timer, User, Trophy } from 'lucide-react';
+import { Timer, User, Trophy, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-
-// Mock data for players - in a real app, this would come from a backend
-const initialPlayers = [
-  { id: '1', name: 'Alice', score: 2, avatar: 'https://picsum.photos/seed/p1/40/40' },
-  { id: '2', name: 'Bob', score: 1, avatar: 'https://picsum.photos/seed/p2/40/40' },
-  { id: '3', name: 'Charlie', score: 3, avatar: 'https://picsum.photos/seed/p3/40/40' },
-  { id: '4', name: 'Diana', score: 1, avatar: 'https://picsum.photos/seed/p4/40/40' },
-];
+import { useApp } from '@/context/app-provider';
 
 export default function ScoreKeeperPage() {
-  const [players, setPlayers] = useState(initialPlayers);
+  const { players } = useApp();
   const [time, setTime] = useState(300); // 5 minutes in seconds
   const [isActive, setIsActive] = useState(false);
 
@@ -88,6 +81,7 @@ export default function ScoreKeeperPage() {
                     <TableRow>
                     <TableHead className="w-[80px]">Rank</TableHead>
                     <TableHead>Player</TableHead>
+                    <TableHead>Favorite Food</TableHead>
                     <TableHead className="text-right">Score</TableHead>
                     </TableRow>
                 </TableHeader>
@@ -103,6 +97,12 @@ export default function ScoreKeeperPage() {
                                 </Avatar>
                                 <span className="font-semibold">{player.name}</span>
                                 {index === 0 && <Badge variant="default"><Trophy className="mr-1" />Winner</Badge>}
+                            </div>
+                        </TableCell>
+                        <TableCell>
+                            <div className="flex items-center gap-2">
+                                <Heart className="size-4 text-red-500" />
+                                <span className="text-muted-foreground">{player.favoriteFood}</span>
                             </div>
                         </TableCell>
                         <TableCell className="text-right font-bold text-lg">{player.score}</TableCell>

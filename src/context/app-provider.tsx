@@ -1,8 +1,8 @@
 'use client';
 
 import React, { createContext, useContext, useState, ReactNode, useCallback } from 'react';
-import { Recipe, WeeklyPlan, Day, MealType } from '@/lib/types';
-import { DUMMY_RECIPES, INITIAL_WEEKLY_PLAN } from '@/lib/data';
+import { Recipe, WeeklyPlan, Day, MealType, Player } from '@/lib/types';
+import { DUMMY_RECIPES, INITIAL_WEEKLY_PLAN, INITIAL_PLAYERS } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 
 interface AppContextType {
@@ -11,6 +11,9 @@ interface AppContextType {
   weeklyPlan: WeeklyPlan;
   setMeal: (day: Day, type: MealType, recipe: Recipe | null) => void;
   getRecipeById: (id: string) => Recipe | undefined;
+  players: Player[];
+  addPlayer: (player: Omit<Player, 'id' | 'score' | 'avatar'>) => void;
+  updatePlayerScore: (playerId: string, score: number) => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -18,6 +21,7 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 export const AppProvider = ({ children }: { children: ReactNode }) => {
   const [recipes, setRecipes] = useState<Recipe[]>(DUMMY_RECIPES);
   const [weeklyPlan, setWeeklyPlan] = useState<WeeklyPlan>(INITIAL_WEEKLY_PLAN);
+  const [players, setPlayers] = useState<Player[]>(INITIAL_PLAYERS);
   const { toast } = useToast();
 
   const addRecipe = useCallback((recipeData: Omit<Recipe, 'id'>) => {
@@ -31,6 +35,24 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
       description: `${newRecipe.name} has been added to your collection.`,
     })
   }, [toast]);
+
+  const addPlayer = useCallback((playerData: Omit<Player, 'id' | 'score' | 'avatar'>) => {
+    const newPlayer: Player = {
+      ...playerData,
+      id: new Date().getTime().toString(),
+      score: 0,
+      avatar: `https://picsum.photos/seed/${new Date().getTime()}/40/40`
+    };
+    setPlayers(prev => [...prev, newPlayer]);
+    toast({
+      title: "Player Added!",
+      description: `${newPlayer.name} has joined the game.`,
+    })
+  }, [toast]);
+  
+  const updatePlayerScore = useCallback((playerId: string, score: number) => {
+    setPlayers(prev => prev.map(p => p.id === playerId ? { ...p, score } : p));
+  }, []);
 
   const setMeal = useCallback((day: Day, type: MealType, recipe: Recipe | null) => {
     setWeeklyPlan(prev => {
@@ -46,7 +68,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
 
 
   return (
-    <AppContext.Provider value={{ recipes, addRecipe, weeklyPlan, setMeal, getRecipeById }}>
+    <AppContext.Provider value={{ recipes, addRecipe, weeklyPlan, setMeal, getRecipeById, players, addPlayer, updatePlayerScore }}>
       {children}
     </AppContext.Provider>
   );

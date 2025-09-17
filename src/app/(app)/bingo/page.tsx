@@ -9,6 +9,8 @@ import { foodPairings } from '@/lib/pairings-data';
 import { cn } from '@/lib/utils';
 import { Star, RefreshCw, Trophy, QrCode } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { PlayerSetup } from '@/components/player-setup';
+import { useApp } from '@/context/app-provider';
 
 const BINGO_SIZE = 5;
 
@@ -55,6 +57,8 @@ export default function BingoPage() {
   const [wins, setWins] = useState(0);
   const [hasWon, setHasWon] = useState(false);
   const [gameUrl, setGameUrl] = useState('');
+  const { players } = useApp();
+  const [currentPlayer, setCurrentPlayer] = useState<string | null>(null);
 
   useEffect(() => {
     // This runs on the client and ensures window is available
@@ -86,6 +90,15 @@ export default function BingoPage() {
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allItems]);
+  
+  // This is a temporary solution to select the last added player.
+  // In a real multi-user app, you'd have a more robust player session management.
+  useEffect(() => {
+    if (players.length > 0) {
+        setCurrentPlayer(players[players.length - 1].id);
+    }
+  }, [players]);
+
 
   const toggleCell = (index: number) => {
     if (board[index] === 'FREE' || hasWon) return;
@@ -120,6 +133,7 @@ export default function BingoPage() {
     <div className="flex flex-1 flex-col">
         <AppHeader title="Foodie Bingo!" />
         <main className="flex-1 p-4 md:p-6 lg:p-8 flex flex-col items-center gap-8">
+            <PlayerSetup />
             <div className="flex w-full max-w-lg items-center justify-between gap-4">
                 <Card className="flex-1">
                     <CardHeader className="flex flex-row items-center justify-between p-3">

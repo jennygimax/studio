@@ -58,7 +58,7 @@ export default function BingoPage() {
   const [hasWon, setHasWon] = useState(false);
   const [gameUrl, setGameUrl] = useState('');
   const { players } = useApp();
-  const [currentPlayer, setCurrentPlayer] = useState<string | null>(null);
+  const [hasJoined, setHasJoined] = useState(false);
 
   useEffect(() => {
     // This runs on the client and ensures window is available
@@ -91,11 +91,9 @@ export default function BingoPage() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allItems]);
   
-  // This is a temporary solution to select the last added player.
-  // In a real multi-user app, you'd have a more robust player session management.
   useEffect(() => {
     if (players.length > 0) {
-        setCurrentPlayer(players[players.length - 1].id);
+        setHasJoined(true);
     }
   }, [players]);
 
@@ -132,82 +130,90 @@ export default function BingoPage() {
   return (
     <div className="flex flex-1 flex-col">
         <AppHeader title="Foodie Bingo!" />
-        <main className="flex-1 p-4 md:p-6 lg:p-8 flex flex-col items-center gap-8">
-            <PlayerSetup />
-            <div className="flex w-full max-w-lg items-center justify-between gap-4">
-                <Card className="flex-1">
-                    <CardHeader className="flex flex-row items-center justify-between p-3">
-                        <CardTitle className="text-lg">Scoreboard</CardTitle>
-                        <Trophy className="size-6 text-yellow-500" />
+        <main className={cn(
+          "flex-1 p-4 md:p-6 lg:p-8 flex flex-col items-center gap-8",
+          !hasJoined && "justify-center"
+        )}>
+            {!hasJoined ? (
+                <PlayerSetup />
+            ) : (
+             <>
+                <div className="flex w-full max-w-lg items-center justify-between gap-4">
+                    <Card className="flex-1">
+                        <CardHeader className="flex flex-row items-center justify-between p-3">
+                            <CardTitle className="text-lg">Scoreboard</CardTitle>
+                            <Trophy className="size-6 text-yellow-500" />
+                        </CardHeader>
+                        <CardContent className="p-3 pt-0">
+                            <p className="text-3xl font-bold text-center">{wins} Wins</p>
+                        </CardContent>
+                    </Card>
+                    <Dialog>
+                        <DialogTrigger asChild>
+                            <Button variant="outline">
+                                <QrCode className="mr-2" />
+                                Share Game
+                            </Button>
+                        </DialogTrigger>
+                        <DialogContent className="sm:max-w-xs">
+                            <DialogHeader>
+                                <DialogTitle>Scan to Play!</DialogTitle>
+                            </DialogHeader>
+                            {qrCodeUrl ? (
+                                <div className="flex flex-col items-center justify-center gap-4 p-4">
+                                    <div className="p-4 bg-white rounded-lg border">
+                                        <Image src={qrCodeUrl} alt="Bingo Game QR Code" width={180} height={180} data-ai-hint="qr code"/>
+                                    </div>
+                                    <p className="text-sm text-muted-foreground text-center">
+                                        Scan this code with your phone to join the bingo game.
+                                    </p>
+                                </div>
+                            ) : <p>Generating QR code...</p>}
+                        </DialogContent>
+                    </Dialog>
+                </div>
+                <Card className="w-full max-w-lg">
+                    <CardHeader>
+                        <div className="flex justify-between items-center">
+                            <div>
+                                <CardTitle>{hasWon ? "BINGO! You Won!" : "Let the Fun Begin!"}</CardTitle>
+                                <CardDescription>{hasWon ? "Start a new game or bask in your glory." : "Click squares to mark off items."}</CardDescription>
+                            </div>
+                            <Button onClick={generateBoard} variant="outline" size="sm">
+                              <RefreshCw className="mr-2" />
+                              New Card
+                            </Button>
+                        </div>
                     </CardHeader>
-                    <CardContent className="p-3 pt-0">
-                        <p className="text-3xl font-bold text-center">{wins} Wins</p>
+                    <CardContent className="flex justify-center">
+                        <div className={cn("grid grid-cols-5 gap-2 relative", hasWon && "opacity-50")}>
+                        {board.map((item, index) => (
+                            <button
+                            key={index}
+                            onClick={() => toggleCell(index)}
+                            className={cn(
+                                'flex h-20 w-20 items-center justify-center rounded-md border p-2 text-center text-xs font-semibold transition-all',
+                                'md:h-24 md:w-24 md:text-sm',
+                                selected.has(index)
+                                ? 'bg-primary text-primary-foreground scale-105 shadow-lg'
+                                : 'bg-muted/50 hover:bg-accent'
+                            )}
+                            >
+                            {item === 'FREE' ? <Star className="size-8" /> : item}
+                            </button>
+                        ))}
+                        {hasWon && (
+                            <div className="absolute inset-0 flex items-center justify-center">
+                                <div className="text-6xl font-extrabold text-white bg-black/70 px-6 py-3 rounded-lg -rotate-12">
+                                    BINGO!
+                                </div>
+                            </div>
+                        )}
+                        </div>
                     </CardContent>
                 </Card>
-                <Dialog>
-                    <DialogTrigger asChild>
-                        <Button variant="outline">
-                            <QrCode className="mr-2" />
-                            Share Game
-                        </Button>
-                    </DialogTrigger>
-                    <DialogContent className="sm:max-w-xs">
-                        <DialogHeader>
-                            <DialogTitle>Scan to Play!</DialogTitle>
-                        </DialogHeader>
-                        {qrCodeUrl ? (
-                            <div className="flex flex-col items-center justify-center gap-4 p-4">
-                                <div className="p-4 bg-white rounded-lg border">
-                                    <Image src={qrCodeUrl} alt="Bingo Game QR Code" width={180} height={180} data-ai-hint="qr code"/>
-                                </div>
-                                <p className="text-sm text-muted-foreground text-center">
-                                    Scan this code with your phone to join the bingo game.
-                                </p>
-                            </div>
-                        ) : <p>Generating QR code...</p>}
-                    </DialogContent>
-                </Dialog>
-            </div>
-            <Card className="w-full max-w-lg">
-                <CardHeader>
-                    <div className="flex justify-between items-center">
-                        <div>
-                            <CardTitle>{hasWon ? "BINGO! You Won!" : "Let the Fun Begin!"}</CardTitle>
-                            <CardDescription>{hasWon ? "Start a new game or bask in your glory." : "Click squares to mark off items."}</CardDescription>
-                        </div>
-                        <Button onClick={generateBoard} variant="outline" size="sm">
-                          <RefreshCw className="mr-2" />
-                          New Card
-                        </Button>
-                    </div>
-                </CardHeader>
-                <CardContent className="flex justify-center">
-                    <div className={cn("grid grid-cols-5 gap-2 relative", hasWon && "opacity-50")}>
-                    {board.map((item, index) => (
-                        <button
-                        key={index}
-                        onClick={() => toggleCell(index)}
-                        className={cn(
-                            'flex h-20 w-20 items-center justify-center rounded-md border p-2 text-center text-xs font-semibold transition-all',
-                            'md:h-24 md:w-24 md:text-sm',
-                            selected.has(index)
-                            ? 'bg-primary text-primary-foreground scale-105 shadow-lg'
-                            : 'bg-muted/50 hover:bg-accent'
-                        )}
-                        >
-                        {item === 'FREE' ? <Star className="size-8" /> : item}
-                        </button>
-                    ))}
-                    {hasWon && (
-                        <div className="absolute inset-0 flex items-center justify-center">
-                            <div className="text-6xl font-extrabold text-white bg-black/70 px-6 py-3 rounded-lg -rotate-12">
-                                BINGO!
-                            </div>
-                        </div>
-                    )}
-                    </div>
-                </CardContent>
-            </Card>
+            </>
+            )}
         </main>
     </div>
   );

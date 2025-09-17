@@ -23,6 +23,7 @@ import {
   Sparkles,
   Search,
   PanelLeft,
+  User,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -35,6 +36,7 @@ const menuItems = [
   { href: '/prep-schedule', label: 'Prep Schedule', icon: CalendarClock },
   { href: '/global-search', label: 'Global Search', icon: Search },
   { href: '/ai-helper', label: 'AI Helper', icon: Sparkles },
+  { href: '/profile', label: 'My Profile', icon: User },
 ];
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {

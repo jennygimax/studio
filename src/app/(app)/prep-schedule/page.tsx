@@ -52,7 +52,7 @@ export default function PrepSchedulePage() {
                         if (!recipe) return null;
                         return (
                           <div key={type}>
-                            <h3 className="text-lg font-semibold mb-2">{type}: {recipe.name}</h3>
+                            <h3 className="text-lg font-semibold mb-2 text-baby-pink">{type}: {recipe.name}</h3>
                             <div className="flex items-center gap-4 text-sm text-muted-foreground mb-4">
                               <span className="flex items-center gap-1"><Clock className="size-4" /> Prep: {recipe.prepTime}</span>
                               <span className="flex items-center gap-1"><Clock className="size-4" /> Cook: {recipe.cookTime}</span>

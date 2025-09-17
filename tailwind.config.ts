@@ -15,6 +15,7 @@ export default {
         code: ['monospace'],
       },
       colors: {
+        'baby-pink': '#FFB6C1',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {

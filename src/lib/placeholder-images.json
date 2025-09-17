@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "1",
+      "description": "A vibrant chicken salad with mixed greens and tomatoes.",
+      "imageUrl": "https://picsum.photos/seed/1/600/400",
+      "imageHint": "chicken salad"
+    },
+    {
+      "id": "2",
+      "description": "Spaghetti bolognese in a white bowl.",
+      "imageUrl": "https://picsum.photos/seed/2/600/400",
+      "imageHint": "spaghetti bolognese"
+    },
+    {
+      "id": "3",
+      "description": "A stack of fluffy pancakes with syrup and berries.",
+      "imageUrl": "https://picsum.photos/seed/3/600/400",
+      "imageHint": "pancakes berries"
+    },
+    {
+      "id": "4",
+      "description": "A hearty vegetable soup in a rustic bowl.",
+      "imageUrl": "https://picsum.photos/seed/4/600/400",
+      "imageHint": "vegetable soup"
+    },
+    {
+      "id": "5",
+      "description": "Grilled salmon with asparagus and lemon.",
+      "imageUrl": "https://picsum.photos/seed/5/600/400",
+      "imageHint": "grilled salmon"
+    },
+    {
+      "id": "6",
+      "description": "Scrambled eggs with toast and avocado.",
+      "imageUrl": "https://picsum.photos/seed/6/600/400",
+      "imageHint": "scrambled eggs"
+    },
+    {
+      "id": "7",
+      "description": "A fresh and colorful fruit salad.",
+      "imageUrl": "https://picsum.photos/seed/7/600/400",
+      "imageHint": "fruit salad"
+    },
+    {
+      "id": "8",
+      "description": "Oatmeal with nuts and honey.",
+      "imageUrl": "https://picsum.photos/seed/8/600/400",
+      "imageHint": "oatmeal nuts"
+    }
+  ]
 }

@@ -8,15 +8,12 @@ import {
   LayoutGrid,
   BookOpen,
   ShoppingCart,
-  CalendarClock,
   Sparkles,
   Search,
-  User,
   Menu,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Separator } from '@/components/ui/separator';
 import {
   Sheet,
   SheetContent,
@@ -31,14 +28,13 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
+import { GlobalSearch } from '@/components/global-search';
 
 const menuItems = [
-  { href: '/dashboard', label: 'Dashboard', icon: LayoutGrid },
-  { href: '/recipes', label: 'My Recipes', icon: BookOpen },
-  { href: '/grocery-list', label: 'Grocery List', icon: ShoppingCart },
-  { href: '/prep-schedule', label: 'Prep Schedule', icon: CalendarClock },
-  { href: '/global-search', label: 'Global Search', icon: Search },
-  { href: '/ai-helper', label: 'AI Helper', icon: Sparkles },
+  { href: '/dashboard', label: 'Schedule', icon: LayoutGrid },
+  { href: '/recipes', label: 'Recipes', icon: BookOpen },
+  { href: '/grocery-list', label: 'Ingredients', icon: ShoppingCart },
+  { href: '/ai-helper', label: 'AI Assistant', icon: Sparkles },
 ];
 
 function NavLink({ href, children, className }: { href: string, children: React.ReactNode, className?: string }) {
@@ -107,7 +103,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           </SheetContent>
         </Sheet>
         <div className="flex w-full items-center gap-4 md:ml-auto md:gap-2 lg:gap-4">
-            <div className="ml-auto flex-1 sm:flex-initial"></div>
+            <div className="ml-auto flex-1 sm:flex-initial">
+              <GlobalSearch />
+            </div>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="secondary" size="icon" className="rounded-full">

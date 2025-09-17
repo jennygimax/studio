@@ -7,15 +7,24 @@ import { useApp } from '@/context/app-provider';
 import { Input } from '@/components/ui/input';
 import { Search } from 'lucide-react';
 import { Recipe } from '@/lib/types';
+import { useSearchParams } from 'next/navigation';
+import Link from 'next/link';
 
 export default function GlobalSearchPage() {
   const { recipes } = useApp();
-  const [searchTerm, setSearchTerm] = useState('');
-  const [filteredRecipes, setFilteredRecipes] = useState<Recipe[]>(recipes);
+  const searchParams = useSearchParams();
+  const query = searchParams.get('q') || '';
+  
+  const [searchTerm, setSearchTerm] = useState(query);
+  const [filteredRecipes, setFilteredRecipes] = useState<Recipe[]>([]);
+
+  useEffect(() => {
+    setSearchTerm(query);
+  }, [query]);
 
   useEffect(() => {
     if (!searchTerm.trim()) {
-      setFilteredRecipes(recipes);
+      setFilteredRecipes([]);
       return;
     }
 
@@ -39,38 +48,32 @@ export default function GlobalSearchPage() {
       <AppHeader title="Global Search" />
       <main className="flex-1 p-4 md:p-6 lg:p-8">
         <div className="mb-6 max-w-xl mx-auto">
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-5 text-muted-foreground" />
-            <Input
-              placeholder="Search recipes, ingredients, tags..."
-              className="pl-10"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-            />
-          </div>
+            <p className="text-muted-foreground">
+                Showing results for: <span className="font-semibold text-foreground">"{searchTerm}"</span>
+            </p>
         </div>
 
-        {searchTerm.trim() === '' ? (
+        {filteredRecipes.length > 0 ? (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {filteredRecipes.map((recipe) => (
-                <RecipeCard key={recipe.id} recipe={recipe} onTagClick={handleTagClick} />
-              ))}
+            {filteredRecipes.map((recipe) => (
+              <RecipeCard key={recipe.id} recipe={recipe} onTagClick={(tag) => {
+                  const params = new URLSearchParams();
+                  params.set('q', tag);
+                  // Quick navigation would be better here, but for now this works.
+                  window.location.href = `/global-search?${params.toString()}`;
+              }} />
+            ))}
           </div>
         ) : (
-          filteredRecipes.length > 0 ? (
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {filteredRecipes.map((recipe) => (
-                <RecipeCard key={recipe.id} recipe={recipe} onTagClick={handleTagClick} />
-              ))}
-            </div>
-          ) : (
-            <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-muted-foreground/30 bg-muted/20 py-20 text-center">
-              <h3 className="text-xl font-semibold">No Results Found</h3>
-              <p className="mt-2 text-muted-foreground">
-                Your search for "{searchTerm}" did not return any recipes.
-              </p>
-            </div>
-          )
+          <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-muted-foreground/30 bg-muted/20 py-20 text-center">
+            <h3 className="text-xl font-semibold">No Results Found</h3>
+            <p className="mt-2 text-muted-foreground">
+              Your search for "{searchTerm}" did not return any recipes.
+            </p>
+            <Button asChild variant="link" className="mt-4">
+              <Link href="/recipes">Browse All Recipes</Link>
+            </Button>
+          </div>
         )}
       </main>
     </div>

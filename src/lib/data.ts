@@ -11,7 +11,12 @@ export const DUMMY_RECIPES: Recipe[] = [
     ingredients: ['2 cups cooked chicken, shredded', '1/2 cup mayonnaise', '1/4 cup chopped celery', '2 tbsp chopped red onion', 'Salt and pepper to taste'],
     instructions: ['In a medium bowl, combine all ingredients.', 'Mix well until everything is evenly coated.', 'Serve on bread, crackers, or a bed of lettuce.'],
     cuisine: 'American',
-    tags: ['Quick', 'Lunch']
+    tags: ['Quick', 'Lunch'],
+    rating: 4.5,
+    comments: [
+      { id: 'c1', author: 'Jane Doe', text: 'So easy and delicious!', avatarUrl: 'https://picsum.photos/seed/c1/40/40' },
+      { id: 'c2', author: 'John Smith', text: 'My go-to lunch recipe.', avatarUrl: 'https://picsum.photos/seed/c2/40/40' },
+    ],
   },
   {
     id: '2',
@@ -23,7 +28,11 @@ export const DUMMY_RECIPES: Recipe[] = [
     ingredients: ['1 lb ground beef', '1 onion, chopped', '2 cloves garlic, minced', '1 (28 ounce) can crushed tomatoes', '1 (6 ounce) can tomato paste', '1/2 cup red wine', '1 tsp dried oregano', '1 lb spaghetti'],
     instructions: ['Brown beef, onion, and garlic in a large pot.', 'Stir in tomatoes, tomato paste, wine, and oregano. Simmer for 1 hour.', 'Cook spaghetti according to package directions. Serve sauce over spaghetti.'],
     cuisine: 'Italian',
-    tags: ['Dinner', 'Family Favorite']
+    tags: ['Dinner', 'Family Favorite'],
+    rating: 5,
+    comments: [
+      { id: 'c3', author: 'Emily White', text: 'A true classic. The family loved it.', avatarUrl: 'https://picsum.photos/seed/c3/40/40' },
+    ],
   },
   {
     id: '3',
@@ -35,7 +44,9 @@ export const DUMMY_RECIPES: Recipe[] = [
     ingredients: ['1 1/2 cups all-purpose flour', '2 tbsp sugar', '2 tsp baking powder', '1/2 tsp salt', '1 1/4 cups milk', '1 egg', '2 tbsp melted butter', '1 cup fresh blueberries'],
     instructions: ['Whisk together dry ingredients.', 'In a separate bowl, whisk together milk, egg, and butter.', 'Pour wet ingredients into dry and stir until just combined. Fold in blueberries.', 'Cook on a hot griddle until golden brown.'],
     cuisine: 'American',
-    tags: ['Breakfast', 'Weekend']
+    tags: ['Breakfast', 'Weekend'],
+    rating: 4.8,
+    comments: [],
   },
     {
     id: '4',
@@ -47,7 +58,9 @@ export const DUMMY_RECIPES: Recipe[] = [
     ingredients: ['1 tbsp olive oil', '2 carrots, chopped', '2 celery stalks, chopped', '1 onion, chopped', '4 cups vegetable broth', '1 (14.5 ounce) can diced tomatoes', '1 cup corn', '1 cup green beans', '1 tsp dried thyme'],
     instructions: ['Heat olive oil in a large pot. Sauté carrots, celery, and onion until softened.', 'Add broth, tomatoes, and thyme. Bring to a boil.', 'Reduce heat and simmer for 30 minutes. Add corn and green beans and cook for another 10 minutes.'],
     cuisine: 'International',
-    tags: ['Vegetarian', 'Soup', 'Dinner']
+    tags: ['Vegetarian', 'Soup', 'Dinner'],
+    rating: 4.2,
+    comments: [],
   },
   {
     id: '5',
@@ -59,7 +72,9 @@ export const DUMMY_RECIPES: Recipe[] = [
     ingredients: ['2 salmon fillets', '1 bunch asparagus', '1 tbsp olive oil', '1 lemon', 'Salt and pepper to taste'],
     instructions: ['Preheat grill to medium-high.', 'Toss asparagus with olive oil, salt, and pepper.', 'Season salmon with salt, pepper, and lemon juice.', 'Grill salmon for 6-8 minutes per side. Grill asparagus for 5-7 minutes.', 'Serve immediately with lemon wedges.'],
     cuisine: 'Healthy',
-    tags: ['Quick', 'Dinner', 'Low-Carb']
+    tags: ['Quick', 'Dinner', 'Low-Carb'],
+    rating: 4.9,
+    comments: [],
   },
   {
     id: '6',
@@ -71,7 +86,9 @@ export const DUMMY_RECIPES: Recipe[] = [
     ingredients: ['2 slices whole wheat bread', '1 avocado', '2 eggs', 'Red pepper flakes', 'Salt and pepper'],
     instructions: ['Toast the bread slices to your liking.', 'While bread is toasting, mash the avocado in a small bowl.', 'Cook eggs as desired (scrambled, fried, or poached).', 'Spread mashed avocado on toast. Top with eggs, and sprinkle with red pepper flakes, salt, and pepper.'],
     cuisine: 'Healthy',
-    tags: ['Breakfast', 'Quick', 'Vegetarian']
+    tags: ['Breakfast', 'Quick', 'Vegetarian'],
+    rating: 4.6,
+    comments: [],
   }
 ];
 

@@ -1,3 +1,10 @@
+export type Comment = {
+  id: string;
+  author: string;
+  text: string;
+  avatarUrl: string;
+};
+
 export type Recipe = {
   id: string;
   name: string;
@@ -9,6 +16,8 @@ export type Recipe = {
   instructions: string[];
   cuisine: string;
   tags: string[];
+  rating: number;
+  comments: Comment[];
 };
 
 export const MEAL_TYPES = ['Breakfast', 'Lunch', 'Dinner'] as const;

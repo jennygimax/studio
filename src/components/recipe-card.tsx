@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Clock, Tag } from "lucide-react";
+import { Clock, Star, Tag } from "lucide-react";
 import { Recipe } from "@/lib/types";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -21,6 +21,10 @@ export function RecipeCard({ recipe, onTagClick }: RecipeCardProps) {
             className="object-cover"
             data-ai-hint={recipe.imageHint}
           />
+           <div className="absolute top-2 right-2 flex items-center gap-1 rounded-full bg-black/50 px-2 py-1 text-xs font-bold text-white">
+            <Star className="size-4 fill-yellow-400 text-yellow-400" />
+            <span>{recipe.rating.toFixed(1)}</span>
+          </div>
         </div>
       </CardHeader>
       <CardContent className="flex-1 p-4">

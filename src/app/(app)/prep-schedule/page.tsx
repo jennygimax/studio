@@ -3,27 +3,86 @@
 import Image from 'next/image';
 import { AppHeader } from '@/components/app-header';
 import { useApp } from '@/context/app-provider';
-import { DAYS_OF_WEEK, MEAL_TYPES, Recipe } from '@/lib/types';
+import { DAYS_OF_WEEK, MEAL_TYPES, Recipe, Comment } from '@/lib/types';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Card, CardContent } from '@/components/ui/card';
-import { Clock } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Clock, Star } from 'lucide-react';
+import { Separator } from '@/components/ui/separator';
 
-const RecipeDetails = ({ recipe }: { recipe: Recipe }) => (
-  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-    <div className="md:col-span-1">
-      <div className="relative aspect-video overflow-hidden rounded-lg">
-        <Image src={recipe.imageUrl} alt={recipe.name} fill className="object-cover" data-ai-hint={recipe.imageHint} />
+const StarRating = ({ rating }: { rating: number }) => {
+  return (
+    <div className="flex items-center gap-1">
+      {[...Array(5)].map((_, i) => (
+        <Star
+          key={i}
+          className={`size-5 ${
+            i < Math.round(rating) ? 'text-yellow-400 fill-yellow-400' : 'text-muted-foreground/30'
+          }`}
+        />
+      ))}
+      <span className="ml-2 text-sm text-muted-foreground">({rating.toFixed(1)})</span>
+    </div>
+  );
+};
+
+const CommentItem = ({ comment }: { comment: Comment }) => (
+    <div className="flex items-start gap-4">
+      <Avatar>
+        <AvatarImage src={comment.avatarUrl} alt={comment.author} />
+        <AvatarFallback>{comment.author.charAt(0)}</AvatarFallback>
+      </Avatar>
+      <div>
+        <p className="font-semibold">{comment.author}</p>
+        <p className="text-sm text-muted-foreground">{comment.text}</p>
       </div>
     </div>
-    <div className="md:col-span-2">
-      <h4 className="font-semibold mb-2">Ingredients</h4>
-      <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground mb-4">
-        {recipe.ingredients.map((item, i) => <li key={i}>{item}</li>)}
-      </ul>
-      <h4 className="font-semibold mb-2">Instructions</h4>
-      <ol className="list-decimal list-inside space-y-2 text-sm">
-        {recipe.instructions.map((step, i) => <li key={i}>{step}</li>)}
-      </ol>
+  );
+
+const RecipeDetails = ({ recipe }: { recipe: Recipe }) => (
+  <div className="space-y-6">
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="md:col-span-1">
+        <div className="relative aspect-video overflow-hidden rounded-lg">
+          <Image src={recipe.imageUrl} alt={recipe.name} fill className="object-cover" data-ai-hint={recipe.imageHint} />
+        </div>
+      </div>
+      <div className="md:col-span-2">
+        <h4 className="font-semibold mb-2">Ingredients</h4>
+        <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground mb-4">
+          {recipe.ingredients.map((item, i) => <li key={i}>{item}</li>)}
+        </ul>
+        <h4 className="font-semibold mb-2">Instructions</h4>
+        <ol className="list-decimal list-inside space-y-2 text-sm">
+          {recipe.instructions.map((step, i) => <li key={i}>{step}</li>)}
+        </ol>
+      </div>
+    </div>
+    
+    <Separator />
+
+    <div>
+      <h4 className="font-semibold text-lg mb-4">Reviews & Comments</h4>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+        <StarRating rating={recipe.rating} />
+        <Button variant="outline">Leave a Review</Button>
+      </div>
+
+      <div className="space-y-6">
+        {recipe.comments.length > 0 ? (
+          recipe.comments.map(comment => <CommentItem key={comment.id} comment={comment} />)
+        ) : (
+          <p className="text-sm text-muted-foreground text-center py-4">No comments yet. Be the first to leave a review!</p>
+        )}
+      </div>
+
+      <div className="mt-6">
+        <h5 className="font-semibold mb-2">Add your comment</h5>
+        <Textarea placeholder="Share your thoughts on this recipe..." className="mb-2" />
+        <Button>Submit Comment</Button>
+      </div>
     </div>
   </div>
 );
@@ -52,10 +111,15 @@ export default function PrepSchedulePage() {
                         if (!recipe) return null;
                         return (
                           <div key={type}>
-                            <h3 className="text-lg font-semibold mb-2 text-baby-pink">{type}: {recipe.name}</h3>
-                            <div className="flex items-center gap-4 text-sm text-muted-foreground mb-4">
-                              <span className="flex items-center gap-1"><Clock className="size-4" /> Prep: {recipe.prepTime}</span>
-                              <span className="flex items-center gap-1"><Clock className="size-4" /> Cook: {recipe.cookTime}</span>
+                            <div className="flex justify-between items-start">
+                                <div>
+                                    <h3 className="text-lg font-semibold mb-2 text-baby-pink">{type}: {recipe.name}</h3>
+                                    <div className="flex items-center gap-4 text-sm text-muted-foreground mb-4">
+                                    <span className="flex items-center gap-1"><Clock className="size-4" /> Prep: {recipe.prepTime}</span>
+                                    <span className="flex items-center gap-1"><Clock className="size-4" /> Cook: {recipe.cookTime}</span>
+                                    </div>
+                                </div>
+                                <StarRating rating={recipe.rating} />
                             </div>
                             <RecipeDetails recipe={recipe} />
                           </div>

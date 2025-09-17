@@ -34,7 +34,7 @@ const menuItems = [
   { href: '/dashboard', label: 'Schedule', icon: LayoutGrid },
   { href: '/recipes', label: 'Recipes', icon: BookOpen },
   { href: '/grocery-list', label: 'Ingredients', icon: ShoppingCart },
-  { href: '/ai-helper', label: 'AI Assistant', icon: Sparkles },
+  { href: '/ai-helper', label: 'Jenny', icon: Sparkles },
 ];
 
 function NavLink({ href, children, className }: { href: string, children: React.ReactNode, className?: string }) {

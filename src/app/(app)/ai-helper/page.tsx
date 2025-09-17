@@ -6,7 +6,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 export default function AiHelperPage() {
   return (
     <div className="flex flex-1 flex-col">
-      <AppHeader title="AI Helper" />
+      <AppHeader title="Jenny" />
       <main className="flex-1 p-4 md:p-6 lg:p-8">
         <div className="max-w-4xl mx-auto">
           <Tabs defaultValue="suggester" className="w-full">

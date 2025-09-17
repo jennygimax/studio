@@ -10,7 +10,6 @@ import {
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { foodPairings } from '@/lib/pairings-data';
 import { Badge } from '@/components/ui/badge';
-import { BingoGame } from '@/components/bingo-game';
 
 export default function PairingsPage() {
   return (
@@ -52,8 +51,6 @@ export default function PairingsPage() {
                 </Table>
             </CardContent>
             </Card>
-
-            <BingoGame />
         </div>
       </main>
     </div>

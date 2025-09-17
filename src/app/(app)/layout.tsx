@@ -11,6 +11,7 @@ import {
   Sparkles,
   UtensilsCrossed,
   Menu,
+  Hand,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -35,6 +36,7 @@ const menuItems = [
   { href: '/recipes', label: 'Recipes', icon: BookOpen },
   { href: '/grocery-list', label: 'Ingredients', icon: ShoppingCart },
   { href: '/pairings', label: 'Pairings', icon: UtensilsCrossed },
+  { href: '/bingo', label: 'Bingo', icon: Hand },
   { href: '/ai-helper', label: 'Jenny', icon: Sparkles },
 ];
 

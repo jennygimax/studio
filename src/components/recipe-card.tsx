@@ -6,9 +6,10 @@ import { Badge } from "@/components/ui/badge";
 
 type RecipeCardProps = {
   recipe: Recipe;
+  onTagClick?: (tag: string) => void;
 };
 
-export function RecipeCard({ recipe }: RecipeCardProps) {
+export function RecipeCard({ recipe, onTagClick }: RecipeCardProps) {
   return (
     <Card className="flex flex-col overflow-hidden transition-all hover:shadow-lg">
       <CardHeader className="p-0">
@@ -38,7 +39,14 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
       <CardFooter className="p-4 pt-0">
         <div className="flex flex-wrap gap-2">
           {recipe.tags.map((tag) => (
-            <Badge key={tag} variant="secondary">{tag}</Badge>
+            <Badge 
+              key={tag} 
+              variant="secondary"
+              className={onTagClick ? "cursor-pointer hover:bg-primary/20" : ""}
+              onClick={() => onTagClick?.(tag)}
+            >
+              {tag}
+            </Badge>
           ))}
         </div>
       </CardFooter>

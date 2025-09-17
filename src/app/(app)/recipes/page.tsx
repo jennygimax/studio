@@ -7,16 +7,30 @@ import { useApp } from '@/context/app-provider';
 import { Input } from '@/components/ui/input';
 import { AddRecipeDialog } from '@/components/add-recipe-dialog';
 import { Search } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 export default function RecipesPage() {
   const { recipes } = useApp();
   const [searchTerm, setSearchTerm] = useState('');
 
-  const filteredRecipes = recipes.filter(recipe =>
-    recipe.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    recipe.cuisine.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    recipe.tags.some(tag => tag.toLowerCase().includes(searchTerm.toLowerCase()))
-  );
+  const handleTagClick = (tag: string) => {
+    setSearchTerm(tag);
+  };
+  
+  const clearSearch = () => {
+    setSearchTerm('');
+  };
+
+  const filteredRecipes = searchTerm
+    ? recipes.filter(
+        (recipe) =>
+          recipe.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          recipe.cuisine.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          recipe.tags.some((tag) =>
+            tag.toLowerCase().includes(searchTerm.toLowerCase())
+          )
+      )
+    : recipes;
 
   return (
     <div className="flex flex-1 flex-col">
@@ -33,10 +47,22 @@ export default function RecipesPage() {
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
+
+        {searchTerm && (
+            <div className="mb-4 flex items-center gap-2">
+              <p className="text-sm text-muted-foreground">
+                Showing results for: "{searchTerm}"
+              </p>
+              <Button variant="outline" size="sm" onClick={clearSearch}>
+                Clear
+              </Button>
+            </div>
+        )}
+
         {filteredRecipes.length > 0 ? (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {filteredRecipes.map(recipe => (
-              <RecipeCard key={recipe.id} recipe={recipe} />
+              <RecipeCard key={recipe.id} recipe={recipe} onTagClick={handleTagClick}/>
             ))}
           </div>
         ) : (

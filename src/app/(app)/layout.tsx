@@ -39,7 +39,6 @@ const menuItems = [
   { href: '/pairings', label: 'Pairings', icon: UtensilsCrossed },
   { href: '/bingo', label: 'Bingo', icon: Hand },
   { href: '/score-keeper', label: 'Scores', icon: Trophy },
-  { href: '/ai-helper', label: 'Jenny', icon: Sparkles },
 ];
 
 function NavLink({ href, children, className }: { href: string, children: React.ReactNode, className?: string }) {

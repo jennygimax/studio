@@ -16,6 +16,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
+import { FeaturedFacts } from '@/components/featured-facts';
 
 const MealSlot = ({
   type,
@@ -88,6 +89,10 @@ export default function DashboardPage() {
     <div className="flex flex-1 flex-col">
       <AppHeader title="Dashboard" />
       <main className="flex-1 p-4 md:p-6 lg:p-8">
+        <div className="mb-8">
+            <FeaturedFacts />
+        </div>
+
         <div className="mb-6 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Button
